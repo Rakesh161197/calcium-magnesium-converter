@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcium Converter</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#eef5ff,#f8fbff);
+    color:#17324d;
+  }
+  .container{max-width:1100px;margin:0 auto;padding:28px 18px 45px}
+  .header{
+    background:linear-gradient(135deg,#0b5cab,#1976d2);
+    color:white;border-radius:18px;padding:28px 30px;
+    box-shadow:0 10px 28px rgba(20,75,130,.18);
+  }
+  h1{margin:0 0 8px;font-size:30px}
+  .subtitle{opacity:.9;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:20px}
+  .card{
+    background:#fff;border-radius:16px;padding:22px;
+    box-shadow:0 5px 18px rgba(25,70,110,.10);
+    border:1px solid #e1ebf5;
+  }
+  .card h2{margin:0 0 17px;font-size:20px;color:#0b5cab}
+  label{display:block;font-weight:700;margin-bottom:7px}
+  input,select{
+    width:100%;padding:12px 13px;border:1px solid #c9d8e8;
+    border-radius:9px;font-size:16px;outline:none;
+  }
+  input:focus,select:focus{border-color:#1976d2;box-shadow:0 0 0 3px rgba(25,118,210,.1)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .result{
+    margin-top:16px;padding:15px;border-radius:10px;background:#edf6ff;
+    border-left:4px solid #1976d2;
+  }
+  .result .value{font-size:26px;font-weight:800;color:#0b5cab}
+  .formula{font-size:12px;color:#63788c;margin-top:5px}
+  .loi{margin-top:20px}
+  .loi .result{background:#fff7e6;border-left-color:#ef9b00}
+  .loi .value{color:#b56a00}
+  table{width:100%;border-collapse:collapse;margin-top:22px;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{padding:11px;border-bottom:1px solid #e8eef4;text-align:left}
+  th{background:#0b5cab;color:white}
+  tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:#61778b;margin-top:15px}
+  .footer{text-align:center;color:#71869a;font-size:12px;margin-top:22px}
+  button{
+    border:0;background:#0b5cab;color:#fff;padding:11px 16px;border-radius:9px;
+    cursor:pointer;font-weight:700;margin-top:12px
+  }
+  button:hover{background:#084a8d}
+  @media(max-width:600px){.row{grid-template-columns:1fr}.header{padding:22px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Calcium Conversion Calculator</h1>
+    <div class="subtitle">Convert Ca, CaO and CaCO₃ using the supplied conversion factors.</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Ca → CaO / CaCO₃</h2>
+      <label for="caInput">Enter Ca value</label>
+      <input id="caInput" type="number" step="any" placeholder="e.g. 50" oninput="calcCa()">
+      <div class="result">
+        <div>CaO</div>
+        <div class="value" id="caoFromCa">—</div>
+        <div class="formula">Ca × 1.399196567</div>
+      </div>
+      <div class="result">
+        <div>CaCO₃</div>
+        <div class="value" id="caco3FromCa">—</div>
+        <div class="formula">Ca × 2.497280303</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>CaO → Ca / CaCO₃</h2>
+      <label for="caoInput">Enter CaO value</label>
+      <input id="caoInput" type="number" step="any" placeholder="e.g. 54" oninput="calcCaO()">
+      <div class="result">
+        <div>Ca</div>
+        <div class="value" id="caFromCao">—</div>
+        <div class="formula">CaO × 0.714695865</div>
+      </div>
+      <div class="result">
+        <div>CaCO₃</div>
+        <div class="value" id="caco3FromCao">—</div>
+        <div class="formula">CaO × 1.784795906</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>CaCO₃ → Ca / CaO</h2>
+      <label for="caco3Input">Enter CaCO₃ value</label>
+      <input id="caco3Input" type="number" step="any" placeholder="e.g. 95" oninput="calcCaCO3()">
+      <div class="result">
+        <div>Ca</div>
+        <div class="value" id="caFromCaco3">—</div>
+        <div class="formula">CaCO₃ × 0.400435625</div>
+      </div>
+      <div class="result">
+        <div>CaO</div>
+        <div class="value" id="caoFromCaco3">—</div>
+        <div class="formula">CaCO₃ × 0.560288152</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card loi">
+    <h2>Loss on Ignition (CaCO₃ → CaO)</h2>
+    <div class="row">
+      <div>
+        <label for="loiInput">Enter CaCO₃ value</label>
+        <input id="loiInput" type="number" step="any" placeholder="e.g. 95" oninput="calcLOI()">
+      </div>
+      <div class="result" style="margin-top:0">
+        <div>Loss on Ignition</div>
+        <div class="value" id="loiValue">—</div>
+        <div class="formula">CaCO₃ × 0.439711848</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Conversion Factors Used</h2>
+    <table>
+      <thead><tr><th>From</th><th>To</th><th>Factor</th><th>Operation</th></tr></thead>
+      <tbody>
+        <tr><td>Ca</td><td>CaO</td><td>1.399196567</td><td>Multiply</td></tr>
+        <tr><td>Ca</td><td>CaCO₃</td><td>2.497280303</td><td>Multiply</td></tr>
+        <tr><td>CaO</td><td>Ca</td><td>0.714695865</td><td>Multiply</td></tr>
+        <tr><td>CaO</td><td>CaCO₃</td><td>1.784795906</td><td>Multiply</td></tr>
+        <tr><td>CaCO₃</td><td>Ca</td><td>0.400435625</td><td>Multiply</td></tr>
+        <tr><td>CaCO₃</td><td>CaO</td><td>0.560288152</td><td>Multiply</td></tr>
+        <tr><td>CaCO₃</td><td>LOI</td><td>0.439711848</td><td>Multiply</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Values are calculated using the exact factors supplied. Results are shown to 6 decimal places.</div>
+  </div>
+
+
+  <div class="header" style="margin-top:22px;background:linear-gradient(135deg,#16805c,#24a36f)">
+    <h1>Magnesium Conversion Calculator</h1>
+    <div class="subtitle">Convert Mg, MgO and MgCO₃ using the supplied conversion factors.</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Mg → MgO / MgCO₃</h2>
+      <label for="mgInput">Enter Mg value</label>
+      <input id="mgInput" type="number" step="any" placeholder="e.g. 21" oninput="calcMg()">
+      <div class="result">
+        <div>MgO</div>
+        <div class="value" id="mgoFromMg">—</div>
+        <div class="formula">Mg × 1.658286702</div>
+      </div>
+      <div class="result">
+        <div>MgCO₃</div>
+        <div class="value" id="mgco3FromMg">—</div>
+        <div class="formula">Mg × 3.469058591</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>MgO → Mg / MgCO₃</h2>
+      <label for="mgoInput">Enter MgO value</label>
+      <input id="mgoInput" type="number" step="any" placeholder="e.g. 2" oninput="calcMgO()">
+      <div class="result">
+        <div>Mg</div>
+        <div class="value" id="mgFromMgo">—</div>
+        <div class="formula">MgO × 0.603032032</div>
+      </div>
+      <div class="result">
+        <div>MgCO₃</div>
+        <div class="value" id="mgco3FromMgo">—</div>
+        <div class="formula">MgO × 2.091953453</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>MgCO₃ → Mg / MgO</h2>
+      <label for="mgco3Input">Enter MgCO₃ value</label>
+      <input id="mgco3Input" type="number" step="any" placeholder="e.g. 4.01" oninput="calcMgCO3()">
+      <div class="result">
+        <div>Mg</div>
+        <div class="value" id="mgFromMgco3">—</div>
+        <div class="formula">MgCO₃ × 0.288262644</div>
+      </div>
+      <div class="result">
+        <div>MgO</div>
+        <div class="value" id="mgoFromMgco3">—</div>
+        <div class="formula">MgCO₃ × 0.478022108</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card loi">
+    <h2>Loss on Ignition (MgCO₃ → MgO)</h2>
+    <div class="row">
+      <div>
+        <label for="mgoLoiInput">Enter MgCO₃ value</label>
+        <input id="mgoLoiInput" type="number" step="any" placeholder="e.g. 4.01" oninput="calcMgLOI()">
+      </div>
+      <div class="result" style="margin-top:0">
+        <div>Loss on Ignition</div>
+        <div class="value" id="mgLoiValue">—</div>
+        <div class="formula">MgCO₃ × 0.521977892</div>
+      </div>
+    </div>
+    <div class="note">Total Loss of Ignition supplied: <strong>43.86575689</strong></div>
+  </div>
+
+  <div class="card">
+    <h2>Magnesium Conversion Factors Used</h2>
+    <table>
+      <thead><tr><th>From</th><th>To</th><th>Factor</th><th>Operation</th></tr></thead>
+      <tbody>
+        <tr><td>Mg</td><td>MgO</td><td>1.658286702</td><td>Multiply</td></tr>
+        <tr><td>Mg</td><td>MgCO₃</td><td>3.469058591</td><td>Multiply</td></tr>
+        <tr><td>MgO</td><td>Mg</td><td>0.603032032</td><td>Multiply</td></tr>
+        <tr><td>MgO</td><td>MgCO₃</td><td>2.091953453</td><td>Multiply</td></tr>
+        <tr><td>MgCO₃</td><td>Mg</td><td>0.288262644</td><td>Multiply</td></tr>
+        <tr><td>MgCO₃</td><td>MgO</td><td>0.478022108</td><td>Multiply</td></tr>
+        <tr><td>MgCO₃</td><td>LOI</td><td>0.521977892</td><td>Multiply</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">Calcium & Magnesium Converter • Ca / CaO / CaCO₃ • Mg / MgO / MgCO₃</div>
+</div>
+
+<script>
+function fmt(x){return Number(x).toFixed(6).replace(/\.?0+$/,'');}
+function val(id){return parseFloat(document.getElementById(id).value);}
+function calcCa(){
+  const x=val('caInput');
+  document.getElementById('caoFromCa').textContent=isNaN(x)?'—':fmt(x*1.399196567);
+  document.getElementById('caco3FromCa').textContent=isNaN(x)?'—':fmt(x*2.497280303);
+}
+function calcCaO(){
+  const x=val('caoInput');
+  document.getElementById('caFromCao').textContent=isNaN(x)?'—':fmt(x*0.714695865);
+  document.getElementById('caco3FromCao').textContent=isNaN(x)?'—':fmt(x*1.784795906);
+}
+function calcCaCO3(){
+  const x=val('caco3Input');
+  document.getElementById('caFromCaco3').textContent=isNaN(x)?'—':fmt(x*0.400435625);
+  document.getElementById('caoFromCaco3').textContent=isNaN(x)?'—':fmt(x*0.560288152);
+}
+function calcLOI(){
+  const x=val('loiInput');
+  document.getElementById('loiValue').textContent=isNaN(x)?'—':fmt(x*0.439711848);
+}
+
+function calcMg(){
+  const x=val('mgInput');
+  document.getElementById('mgoFromMg').textContent=isNaN(x)?'—':fmt(x*1.658286702);
+  document.getElementById('mgco3FromMg').textContent=isNaN(x)?'—':fmt(x*3.469058591);
+}
+function calcMgO(){
+  const x=val('mgoInput');
+  document.getElementById('mgFromMgo').textContent=isNaN(x)?'—':fmt(x*0.603032032);
+  document.getElementById('mgco3FromMgo').textContent=isNaN(x)?'—':fmt(x*2.091953453);
+}
+function calcMgCO3(){
+  const x=val('mgco3Input');
+  document.getElementById('mgFromMgco3').textContent=isNaN(x)?'—':fmt(x*0.288262644);
+  document.getElementById('mgoFromMgco3').textContent=isNaN(x)?'—':fmt(x*0.478022108);
+}
+function calcMgLOI(){
+  const x=val('mgoLoiInput');
+  document.getElementById('mgLoiValue').textContent=isNaN(x)?'—':fmt(x*0.521977892);
+}
+
+</script>
+</body>
+</html>
